@@ -22,65 +22,7 @@
 #include <DallasTemperature.h>
 #include <TFT_eSPI.h>
 
-// ---- Pins ----
-#define BUILTIN_RGB_PIN  48   // NeoPixel integrat
-#define LDR_PIN           2   // LDR digital (entrada)
-#define PWM_PIN          38   // Sortida PWM (per LDR)
-#define TOUCH_PIN         5   // Touch capacitiu T5
-#define DS18B20_PIN      16   // Bus OneWire del DS18B20
-#define POT_PIN           1   // Potenciòmetre (ADC1_CH0)
-
-// ---- Configuració LED RGB (NeoPixel) ----
-#define NUM_PIXELS       1
-
-// ---- Configuració LEDs intermitents ----
-#define NUM_LEDS          7   // Total LEDs control·lats per temps
-
-// ---- Configuració polsadors ----
-#define NUM_BTNS          4
-
-// ---- PWM del GP38 (controlat per LDR) ----
-#define PWM_FREQ        500   // Freqüència del PWM (Hz)
-#define PWM_RES           8   // Resolució (bits)
-#define PWM_DUTY_ON     128   // Duty cycle al 50%
-#define PWM_CH            0   // Canal LEDC
-
-// ---- Antirebot polsadors ----
-#define DEBOUNCE_DELAY   50   // (ms)
-
-// ---- Llindar touch capacitiu ----
-#define TOUCH_THRESHOLD 30000 // Valor per sota del qual es detecta pressió
-
-// ---- Modes del NeoPixel ----
-#define NUM_MODES         4
-
-// ---- Intervals de mostreig i comunicació (ms) ----
-#define TEMP_INTERVAL   2000  // Temperatura
-#define WIFI_CHECK_INTERVAL 10000 // Estat WiFi
-#define SENSOR_INTERVAL 1000  // Touch + potenciòmetre
-#define MQTT_INTERVAL  2000  // Reconnexió MQTT
-#define DISPLAY_INTERVAL 1000 // Actualització pantalla
-
-// ---- MQTT (TLS) ----
-#define MQTT_SERVER    "hermes.xaviaicano.duckdns.org"
-#define MQTT_PORT      8883
-
-// ---- WiFi (múltiples xarxes amb fallback) ----
-typedef struct {
-  const char* ssid;
-  const char* password;
-  const char* username;   // NULL per PSK, valor per WPA2-Enterprise
-} WifiNet;
-
-static const WifiNet wifiNets[] = {
-  // 1a opció: xarxa domèstica PSK
-  { "JazzAXA",           "11052006AXA",   NULL },
-  // 2a opció: WPA2-Enterprise (gencat) amb primer usuari
-  { "gencat_ENS_EDU",    "3zfcwj3w3r",    "W08013469" },
-  // 3a opció: WPA2-Enterprise amb segon usuari
-  { "gencat_ENS_EDU",    "aqit9e66ee",    "08076637"   },
-};
-#define NUM_WIFI_NETS (sizeof(wifiNets) / sizeof(wifiNets[0]))
+#include "config.h"
 
 // ---- Instàncies globals ----
 Adafruit_NeoPixel rgb(NUM_PIXELS, BUILTIN_RGB_PIN, NEO_GRB + NEO_KHZ800);
